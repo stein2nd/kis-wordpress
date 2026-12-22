@@ -8,14 +8,14 @@
 
 採用・合意前の設計メモとして `docs_mod/` に置き、確定後は `docs/` 配下に分割・移行します。
 
-## 設計・実装の基本アプローチ
+## 設計・実装の基本アプローチ `{@docs_mod_specs:s-h001}`
 
 本プラグインは、下記を **基本アプローチ** とします。
 
 * **FOP (Functional Object-Oriented Programming) + Clean Coding 土台**  
 * Clean Architecture はフル採用せず、**借用する原則だけ** を取り入れる
 
-### 組み合わせの理由
+### 組み合わせの理由 `{@docs_mod_specs:s-h002}`
 
 WordPress プラグインでは、貢献者が追いやすい **FOP 寄り** を主とし、Clean Architecture の儀式的レイヤ分けは避けます。
 
@@ -25,7 +25,7 @@ WordPress プラグインでは、貢献者が追いやすい **FOP 寄り** を
 | GoF デザインパターン | 外枠の再利用、意思疎通 | クラス爆発、過剰設計 |
 | 関数型プログラミング | 不変データ、純粋な計算の予測しやすさ | 学習コスト、I/O / 状態の扱いにくさ |
 
-### 役割分担 (実装時の約束)
+### 役割分担 (実装時の約束) `{@docs_mod_specs:s-h003}`
 
 1. Clean Coding を全体の基礎に敷く
    * GoF デザインパターン / 関数型プログラミングのどちらを使う箇所でも、読みやすさを最優先する。
@@ -61,7 +61,7 @@ flowchart TD
     CleanCoding --> InnerContents
 ```
 
-### Clean Architecture から借用する原則
+### Clean Architecture から借用する原則 `{@docs_mod_specs:s-clean-architecture}`
 
 フルセットの Clean Architecture (Entity / UseCase / Gateway / Presenter の定型分割) は採用しません。Clean Architecture から、下記だけを借用します。
 
@@ -73,7 +73,7 @@ flowchart TD
 
 「内側を不変・外側をオブジェクト指向」という現代的解釈の精神は、FOP と一致します。フォルダー劇場や層の儀式は作りません。
 
-## ドキュメント索引
+## ドキュメント索引 `{@docs_mod_specs:s-h005}`
 
 | 文書 | 内容 |
 | --- | --- |
@@ -82,7 +82,7 @@ flowchart TD
 | [横断機能 (S2J プロダクト)](#横断機能-s2j-プロダクト) | 更新日、ピン優先 Query、SaaS 送信 |
 | [フェーズロードマップ](#フェーズロードマップ) | Phase-0〜5と repo split |
 
-## 関連リポジトリ
+## 関連リポジトリ `{@docs_mod_specs:s-h006}`
 
 本 repo は [kis-wordpress](https://github.com/stein2nd/kis-wordpress.git) です。
 
@@ -90,7 +90,7 @@ flowchart TD
 
 実装はロードマップ順であり、8本を今すぐ実装する前提ではありません。
 
-### 本モノレポが当面管理するプラグイン
+### 本モノレポが当面管理するプラグイン `{@docs_mod_specs:s-h007}`
 
 Phase-0〜1 (必要なら Phase-2の kis-inquiry 完成まで) は `plugins/` に置きます。データモデル等の詳細は [プラグイン一覧と責務](#プラグイン一覧と責務)。
 
@@ -105,7 +105,7 @@ Phase-0〜1 (必要なら Phase-2の kis-inquiry 完成まで) は `plugins/` �
 | **kis-reason** | KIS が選ばれる理由 | 1 |
 | **kis-news** | ニュース・お知らせ (`post` または専用 CPT) | 0〜1 |
 
-### 別リポジトリ (汎用・サービス)
+### 別リポジトリ (汎用・サービス) `{@docs_mod_specs:s-h008}`
 
 横断機能の Composer ライブラリは **S2J プロダクトとして別 repo** に切り出しました。仕様の正は各 repo の `docs_mod/service_spec.md` です。下記は各サービスの仕様確定と実装、その後に呼び出し側プラグインの仕様です。
 
@@ -132,7 +132,7 @@ Phase-0〜1 (必要なら Phase-2の kis-inquiry 完成まで) は `plugins/` �
 | **S2J Webinar Survey** | WP プラグイン | [s2j-webinar-survey](https://github.com/stein2nd/s2j-webinar-survey) | ウェビナーのアンケート設問。進捗は [status.md](https://github.com/stein2nd/s2j-webinar-survey/blob/main/docs/status.md) | 実装テスト (Local 約100%、Webinar attach 待ち) |
 | **S2J Webinar Survey Service** | Composer サービス | [s2j-webinar-survey-service](https://github.com/stein2nd/s2j-webinar-survey-service) | 設問文書の検査と助言、下書きの依頼文 (WP 非依存)。進捗は [status.md](https://github.com/stein2nd/s2j-webinar-survey-service/blob/main/docs/status.md) | 実装テスト (Local 約100%、attach 待ち) |
 
-### 既存 S2J プラグイン (連携)
+### 既存 S2J プラグイン (連携) `{@docs_mod_specs:s-s2j}`
 
 | プラグイン | 本モノレポでの用途 | 状態 |
 | --- | --- | --- |
@@ -140,30 +140,30 @@ Phase-0〜1 (必要なら Phase-2の kis-inquiry 完成まで) は `plugins/` �
 | [S2J Slug Generater](https://github.com/stein2nd/s2j-slug-generater) | 新 CPT のスラッグ生成 ([S2J Similarity Service](https://github.com/stein2nd/s2j-similarity-service) 利用) | 実装テスト |
 | [kis-event-manager](https://github.com/yuki-530/kis-event-manager) | 現行イベント。段階的に GatherPress フォーク + S2J Webinar に差し替え | 本番 (移行予定) |
 
-## 背景と目的
+## 背景と目的 `{@docs_mod_specs:s-h010}`
 
-### 現状の課題
+### 現状の課題 `{@docs_mod_specs:s-h011}`
 
 * コンテンツの多くが **テーマ (kis2026_base) と ACF / MW WP Form に強く依存** しており、テーマ差し替えで表示が壊れる。
 * テーマはクラシック PHP 主体。`theme.json` は骨格のみで、`templates/` / `parts/` は未整備。
 * フロントページ (`https://www.kisnet.co.jp/`) の生成テンプレートが分かりにくい (`index.php` 直書き、`front-page.php` なし)。
 * MW WP Form は保守停止。問い合わせデータの WP DB 蓄積を避け、外部 SaaS 起票に移行したい。
 
-### 目的
+### 目的 `{@docs_mod_specs:s-h012}`
 
 1. **テーマとデータの分離** — テーマは見た目、FSE テンプレートのみ。
 2. **Full Site Editor 対応** — 固定ページ・パターン・ブロックで編集可能に。
 3. **テーマ非依存** — プラグイン群で CPT、フォーム・表示ロジックを保持。
 4. **リポジトリ分割を見据えた設計** — ドキュメント・コード境界を将来 repo に対応させる。
 
-### 非目標 (Phase-0時点)
+### 非目標 (Phase-0時点) `{@docs_mod_specs:s-phase-0}`
 
 * 全ページの一括 CPT 化。
 * ACF の即日・完全撤廃。
 * SaaS 送信先の確定 (Backlog / Asana / Jooto 等は Phase-2以降で選定)。
 * 本番 (kisnet.co.jp) への即時切り替え。
 
-## アーキテクチャー概要
+## アーキテクチャー概要 `{@docs_mod_specs:s-h014}`
 
 ```mermaid
 flowchart TB
@@ -182,11 +182,11 @@ flowchart TB
     A3 --> A5["外部 SaaS"]
 ```
 
-### 既存製品との関係
+### 既存製品との関係 `{@docs_mod_specs:s-h015}`
 
 連携する既存プラグインは、[既存 S2J プラグイン (連携)](#既存-s2j-プラグイン-連携) を参照。
 
-## リポジトリ構成 (kis-WordPress モノレポ)
+## リポジトリ構成 (kis-WordPress モノレポ) `{@docs_mod_specs:s-kis-wordpress}`
 
 ```text
 kis-wordpress/
@@ -212,7 +212,7 @@ kis-wordpress/
 * `wp-content/themes/kis2026_base/`
     * テーマ (別 repo)
 
-## プラグイン一覧と責務
+## プラグイン一覧と責務 `{@docs_mod_specs:s-h017}`
 
 | プラグイン | コンテンツ | データモデル | Phase |
 | --- | --- | --- | --- |
@@ -226,7 +226,7 @@ kis-wordpress/
 | **kis-inquiry** | 問い合わせ・資料請求 | Snow Monkey Forms + SaaS | 0: 骨格 / 2: 完成 |
 | **s2j-site-policy** (別 repo) | 個人情報・情報セキュリティ等 | ポリシー台帳 (固定ページに紐づけ) | 1〜 (別 repo) |
 
-### イベント (モノレポ外)
+### イベント (モノレポ外) `{@docs_mod_specs:s-h018}`
 
 * **kis-event-manager** は、段階的に右記の組み合わせに置き換える。イベント UI は [GatherPress](https://github.com/GatherPress/gatherpress) のフォーク [stein2nd/gatherpress](https://github.com/stein2nd/gatherpress)。呼び出し側は [S2J Webinar](https://github.com/stein2nd/s2j-webinar.git)。Zoom のリクエスト組立は [S2J Webinar Service](https://github.com/stein2nd/s2j-webinar-service.git)。
 * **kis-core** が `Kis_Event_Provider` インターフェースを提供し、一覧と単体の取得先を差し替える。Webinar の作成は、このインターフェースの外である。
@@ -239,7 +239,7 @@ interface Kis_Event_Provider {
 // 実装: Legacy_Kis_Event_Manager | GatherPress
 ```
 
-### 製品情報 — 案 A (採用)
+### 製品情報 — 案 A (採用) `{@docs_mod_specs:s-a}`
 
 ```text
 product (親: Forwarder-PRO 等)
@@ -247,18 +247,18 @@ product (親: Forwarder-PRO 等)
        slug: outline, function, qa 等 (compoPageNav アンカー連携)
 ```
 
-### CPT にしないもの
+### CPT にしないもの `{@docs_mod_specs:s-cpt}`
 
 更新頻度が低く **レイアウト編集が主目的** のコンテンツは、FSE の **固定ページ + ブロックパターン** も選択肢。  
 ただし KIS サイトでは **テーマ非依存** のため、上表のとおり多くを専用プラグイン CPT で持つ方針。
 
-## 横断機能 (S2J プロダクト)
+## 横断機能 (S2J プロダクト) `{@docs_mod_specs:s-s2j-2}`
 
 日付・ピン留め・問い合わせ送信は kis-core に抱え込まず、**Composer ライブラリ + 呼び出し側 WP プラグイン** として切り出します。KIS サイトはそれらを require / 有効化します。
 
 右記の順で進めます。各サービスの仕様検討 → 実装 → 呼び出し側プラグインの仕様検討。
 
-### 更新日の見える化 (created + modified)
+### 更新日の見える化 (created + modified) `{@docs_mod_specs:s-created-modified}`
 
 **全プラグイン / s2j-site-policy / 将来の GatherPress イベントで利用しうる横断機能。**
 
@@ -270,7 +270,7 @@ product (親: Forwarder-PRO 等)
 | 呼び出し側 | [S2J Content Dates](https://github.com/stein2nd/s2j-content-dates.git)。仕様は [specs.md](https://github.com/stein2nd/s2j-content-dates/blob/main/docs_mod/specs.md) |
 | KIS での利用 | 固定記事 ・ CPT ・ 任意でメディア。製品親は子 `product_section` の `max(modified)` を集約 |
 
-### Query Loop + ピン留め
+### Query Loop + ピン留め `{@docs_mod_specs:s-query-loop}`
 
 仕様の正: [S2J Query Pinned Service](https://github.com/stein2nd/s2j-query-pinned-service/blob/main/docs_mod/service_spec.md)
 
@@ -281,7 +281,7 @@ product (親: Forwarder-PRO 等)
 | 合成 | 非ピンの更新日ソートは Content Dates。本サービスは日付を知らない |
 | KIS での利用 | トップ / ニュース一覧など。任意で kis-news 用ラッパー |
 
-### 問い合わせ / SaaS 送信
+### 問い合わせ / SaaS 送信 `{@docs_mod_specs:s-saas}`
 
 仕様の正: [S2J Inquiry Destination Service](https://github.com/stein2nd/s2j-inquiry-destination-service/blob/main/docs_mod/service_spec.md)
 
@@ -299,7 +299,7 @@ product (親: Forwarder-PRO 等)
 [フォーム送信] → [統一ペイロード] → [設定で選択した送信先]
 ```
 
-### テンプレートデバッグ (開発用)
+### テンプレートデバッグ (開発用) `{@docs_mod_specs:s-h025}`
 
 | Phase | 内容 |
 | --- | --- |
@@ -308,7 +308,7 @@ product (親: Forwarder-PRO 等)
 
 Show Current Template プラグインへの依存は避ける。
 
-## テーマ (kis2026_base) との境界
+## テーマ (kis2026_base) との境界 `{@docs_mod_specs:s-kis2026base}`
 
 | テーマが持つ | プラグインが持つ |
 | --- | --- |
@@ -318,7 +318,7 @@ Show Current Template プラグインへの依存は避ける。
 | — | フォームフック、SaaS 連携 |
 | — | ショートコード `[myinclude]` 等のブロック置換 |
 
-### テーマから移管するもの (Phase-0優先)
+### テーマから移管するもの (Phase-0優先) `{@docs_mod_specs:s-phase-0-2}`
 
 `kis2026_base/functions.php` より:
 
@@ -327,7 +327,7 @@ Show Current Template プラグインへの依存は避ける。
 * ショートコード `[myinclude]`, `[templatedir]`, `[root]`
 * 管理画面メニューラベル変更 (投稿 → ニュース・お知らせ)
 
-### FSE ロードマップ (テーマ側)
+### FSE ロードマップ (テーマ側) `{@docs_mod_specs:s-fse}`
 
 | Phase | 内容 |
 | --- | --- |
@@ -335,7 +335,7 @@ Show Current Template プラグインへの依存は避ける。
 | 3 | `templates/front-page.html`, `parts/header.html`, `parts/footer.html` |
 | 5 | PHP テンプレート削除 |
 
-## ドキュメント分割方針 (repo split 容易化)
+## ドキュメント分割方針 (repo split 容易化) `{@docs_mod_specs:s-repo-split}`
 
 **原則:** 将来の repo が1本 = `docs/` サブツリーが1本。
 
@@ -358,26 +358,26 @@ docs/                              # 確定後
 | サービスライブラリ | `SERVICE_SPEC.md` (WP フック記載なし) |
 | テーマ | kis2026_base `docs/` (THEME_SPEC 系) |
 
-## コーディング方針
+## コーディング方針 `{@docs_mod_specs:s-h030}`
 
-### wp-plugin-spec 準拠
+### wp-plugin-spec 準拠 `{@docs_mod_specs:s-wp-plugin-spec}`
 
 * 全 WP プラグインは wp-plugin-spec に準拠。
 * **副作用** (`add_action`, `register_post_type`) は bootstrap / hooks 層。
 * **ロジック** はサービスライブラリまたは pure PHP 関数に。
 
-### Composer
+### Composer `{@docs_mod_specs:s-composer}`
 
 * モノレポ `composer.json`: 開発ツール (PHPUnit, PHPStan)。
 * プラグイン個別 `composer.json`: `s2j/*-service` を require (パス仮置きは使わない)。
 * サービスライブラリは **WordPress 非依存** (Similarity Service と同型)。
 
-### URL
+### URL `{@docs_mod_specs:s-url}`
 
 * 基本は現行 URL を踏襲 (`/products/forwarderpro/` 等)。
 * 新規 CPT では **[S2J Slug Generater](https://github.com/stein2nd/s2j-slug-generater.git)** を利用可。
 
-## フェーズロードマップ
+## フェーズロードマップ `{@docs_mod_specs:s-h034}`
 
 * Phase-0
     * kis-WordPress モノレポ
@@ -398,7 +398,7 @@ docs/                              # 確定後
     * (並行) S2J Site Policy Manager で `/privacy/` と `/informationsecurity/` を公開
     * (並行) GatherPress フォーク + S2J Webinar。Zoom 連携の計算は S2J Webinar Service
 
-## 既知の移行課題
+## 既知の移行課題 `{@docs_mod_specs:s-h035}`
 
 | 課題 | 対応 |
 | --- | --- |
@@ -409,7 +409,7 @@ docs/                              # 確定後
 | `test01` 固定ページ HTML 差 (table ラッパー欠落等) | コンテンツ監査・修正 |
 | テーマフォルダー名 `kis` vs `kis2026_base` | デプロイ手順書で明示 |
 
-## 次のアクション (Phase-0)
+## 次のアクション (Phase-0) `{@docs_mod_specs:s-phase-0-3}`
 
 1. [ ] `plugins/kis-core/` プラグイン骨格 (メインファイル・オートロード)
 2. [ ] `event` / `case` CPT をテーマ `functions.php` から移管
@@ -419,7 +419,7 @@ docs/                              # 確定後
 6. [ ] `docs/plugins/kis-core/WP_PLUGIN_SPEC.md` ドラフト
 7. [ ] テーマ `functions.php` から移管済みコードを削除 (両 repo 同期後)
 
-## 改訂履歴
+## 改訂履歴 `{@docs_mod_specs:s-h037}`
 
 | 日付 | 内容 |
 | --- | --- |
@@ -436,7 +436,7 @@ docs/                              # 確定後
 | 2026-10-06 | S2J Webinar Survey と S2J Webinar Survey Service の仕様ドラフトを索引に加えた |
 | 2026-10-25 | 別 repo 一覧の `状態` を更新。Similarity / Media Library Date Corrector / Webinar Source QR を索引に加えた |
 
-## 付録 A: コンテンツマップ (サイト IA)
+## 付録 A: コンテンツマップ (サイト IA) `{@docs_mod_specs:s-a-ia}`
 
 | ラベル | URL (想定) | 担当 |
 | --- | --- | --- |
@@ -452,7 +452,7 @@ docs/                              # 確定後
 | 個人情報の保護方針 | `/privacy/` | s2j-site-policy |
 | 情報セキュリティ基本方針 | `/informationsecurity/` | s2j-site-policy |
 
-## 付録 B: 関連ドキュメント (未作成)
+## 付録 B: 関連ドキュメント (未作成) `{@docs_mod_specs:s-b}`
 
 | パス | 状態 |
 | --- | --- |

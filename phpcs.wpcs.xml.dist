@@ -9,7 +9,7 @@
 	<exclude-pattern>*/src/*</exclude-pattern>
 	<exclude-pattern>*/tests/*</exclude-pattern>
 	<file>includes</file>
-	<file>.</file>
+	<file>uninstall.php</file>
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
 	<arg value="sp"/>

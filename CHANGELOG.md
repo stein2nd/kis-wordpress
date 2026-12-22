@@ -2,6 +2,29 @@
 
 ## unreleased
 
+## 0.0.8 - 2026-12-22
+
+### Fixed
+
+* 未作成の `includes/` を PHPStan が参照し `npm run lint:php` が失敗していた問題
+
+### Added
+
+* `.cursor/rules/japanese-locale.mdc`: Cursor エージェント向け日本語ロケールルール (中国語・簡体字語彙の混入防止。README、`docs/**`、CHANGELOG 等)
+* `scripts/sync-package-lock-version.mjs` と npm `version:sync:lock` / `version:check:lock`: `package.json` の `version` を `package-lock.json` のルートバージョンに同期 (`--check` で差分のみ検証)
+* `scripts/apply-heading-tags.py` と npm `docs:heading-tags`: `docs_mod/**`・`docs/**` の ATX 見出しに `{@<doc>:s…}` 形式のタグを付与 (`CHANGELOG.md` は対象外。コードブロック内、各ファイル先頭見出しも対象外)
+* `includes/.gitkeep`: プラグイン本体 PHP 実装前の PSR-12 / WPCS 用プレースホルダ
+* 開発用 `phpstan/phpstan-phpunit` (PHPUnit テストの静的解析)
+
+### Changed
+
+* **repo**: `.gitignore`: ローカル向け `*.code-workspace` を除外し、共有 `.cursor/rules/**` を追跡対象に含める
+* **dev**: `@s2j/docs-linter` ^1.0.41、`rollup` ^5.2.0、`vite` ^8.4.5、`package-lock.json` 更新
+* **dev**: `composer.lock` — 開発用依存を更新 (`phpstan/phpstan` v2.4.0、`phpunit/phpunit` v9.6.39、`php-stubs/wordpress-stubs` v6.9.12、`nikic/php-parser` v5.10.0)
+* `phpstan.neon.dist`: 解析対象を `tests/` に変更 (`includes/` は kis-core 等実装時に追加)
+* `uninstall.php` を WPCS 検査可能なプレースホルダに更新
+* `phpcs.wpcs.xml.dist`: ルート一括対象をやめ `includes/` と `uninstall.php` に限定
+
 ## 0.0.7 - 2026-11-20
 
 ### Changed
